@@ -9,7 +9,7 @@
 
 <a class="skip" href="#main">Skip to content</a>
 <header>
-  <a class="brand" href={resolve('/')}>Andrew Placencia</a>
+  <a class="brand" href={resolve('/')}>SxMxG</a>
   <nav aria-label="Main">
     <a href={resolve('/#projects')}>Projects</a>
     <a href={resolve('/lab')}>3D lab</a>
@@ -20,7 +20,7 @@
 <main id="main">{@render children()}</main>
 
 <footer>
-  <a href="mailto:aplacenc@usc.edu">aplacenc@usc.edu</a>
+  <a href="mailto:sxmxg01@gmail.com">sxmxg01@gmail.com</a>
   <a href="https://www.linkedin.com/in/andrew-placencia-17452b293">LinkedIn</a>
   <a href="https://github.com/SxMxG">GitHub</a>
 </footer>
