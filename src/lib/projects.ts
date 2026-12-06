@@ -141,9 +141,16 @@ export const projects: Project[] = [
 // put the file in static/models/ with exactly the name below, and it shows up in the 3D lab.
 // Add or remove lines here to change what the lab shows.
 export const models = [
-  { file: 'gameboy-sp.glb', title: 'Game Boy SP', note: 'Top shell, base and bumpers, modeled as an assembly.' },
-  { file: 'rubiks-cube.glb', title: "Rubik's cube", note: 'Core, centers, edges and corners, modeled as an assembly.' },
-  { file: 'firestick-remote.glb', title: 'Fire TV remote', note: 'Drag to rotate, scroll to zoom.' },
-  { file: 'lamp.glb', title: 'Lamp', note: 'Drag to rotate, scroll to zoom.' },
-  { file: 'usb.glb', title: 'USB drive', note: 'Drag to rotate, scroll to zoom.' }
+  { file: 'lightsaber.glb', title: "Anakin's lightsaber", note: 'Fan model of the Star Wars prop.' },
+  { file: 'keyblade.glb', title: 'Keyblade', note: 'Fan model from Kingdom Hearts.' },
+  { file: 'king.glb', title: 'Chess king', note: 'Part of a chess set I modeled.' },
+  { file: 'bishop.glb', title: 'Chess bishop', note: 'Part of a chess set I modeled.' },
+  { file: 'pawn.glb', title: 'Chess pawn', note: 'Part of a chess set I modeled.' }
+  // Uncomment each line once its .glb is in static/models/ (see static/models/README.md):
+  // { file: 'gameboy-sp.glb', title: 'Game Boy SP', note: 'Top shell, base and bumpers, modeled as an assembly.' },
+  // { file: 'rubiks-cube.glb', title: "Rubik's cube", note: 'Core, centers, edges and corners, modeled as an assembly.' },
+  // { file: 'firestick-remote.glb', title: 'Fire TV remote', note: 'Drag to rotate, scroll to zoom.' },
+  // { file: 'lamp.glb', title: 'Lamp', note: 'Drag to rotate, scroll to zoom.' },
+  // { file: 'usb.glb', title: 'USB drive', note: 'Drag to rotate, scroll to zoom.' },
+  // { file: 'drone.glb', title: 'Quadcopter frame', note: 'Drag to rotate, scroll to zoom.' }
 ];
