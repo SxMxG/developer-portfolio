@@ -1,38 +1,33 @@
-# create-svelte
+# Portfolio
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/master/packages/create-svelte).
+SvelteKit, prerendered to plain files, hosted free on GitHub Pages. Nothing runs on your own machines.
 
-## Creating a project
+## Develop
+Needs Node.js 22.17 or newer (`node -v` to check; get it from nodejs.org).
 
-If you're seeing this, you've probably already done this step. Congrats!
+    npm install
+    npm run dev        # http://localhost:5173
+    npm run build      # writes ./build
 
-```bash
-# create a new project in the current directory
-npm create svelte@latest
+Edit `src/lib/projects.ts` to change the projects and the 3D model list.
+Replace `static/resume.pdf` when your resume changes (keep a version without your phone number or address).
 
-# create a new project in my-app
-npm create svelte@latest my-app
-```
+## 3D models
+Put `.glb` files in `static/models/` and list them in `src/lib/projects.ts`.
+Compress first: `npx @gltf-transform/cli optimize in.glb out.glb --compress draco --texture-compress webp`
+Keep each file under about 5 MB.
 
-## Developing
+## Put it online
+1. Create a GitHub repo named `<username>.github.io` (for you, `SxMxG.github.io`). The site will live at `https://<username>.github.io` with no extra settings.
+   For any other repo name, add a repository variable `PAGES_BASE_PATH` = `/<repo-name>` (Settings > Secrets and variables > Actions > Variables).
+2. Push this project to the `main` branch.
+3. Settings > Pages > Source: **GitHub Actions**.
+4. Every push to `main` rebuilds and redeploys, which takes about a minute.
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Custom domain (optional, about $10 to $15 a year)
+Buy a domain, then Settings > Pages > Custom domain, and follow GitHub's DNS instructions.
+Leave `PAGES_BASE_PATH` empty when you use one.
 
-```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```bash
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
+## Limits to know
+GitHub Pages sites should stay under about 1 GB, and single files under 100 MB. Compressed models fit easily.
+Never commit passwords, Wi-Fi credentials or API keys.

@@ -1,0 +1,40 @@
+:root {
+  /* Cyan palette. Light mode uses deeper cyans so text stays readable;
+     the bright cyan (--signal) is for accents like the focus ring. */
+  --paper: #f0f9fb;
+  --surface: #dff1f6;
+  --ink: #062a33;
+  --muted: #3f6670;
+  --teal: #0e7490;
+  --teal-deep: #0c5a70;
+  --signal: #22d3ee;
+  --line: #c2e1ea;
+  --amber: #8a5d0c;
+  --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --body: 'Source Serif 4 Variable', Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #041a20;
+    --surface: #0a2a33;
+    --ink: #dff6fb;
+    --muted: #8fbcc8;
+    --teal: #22d3ee;
+    --teal-deep: #67e8f9;
+    --line: #123b46;
+    --amber: #e0b050;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 1.0625rem/1.65 var(--body);
+}
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
+a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--teal-deep); }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
+code { font-size: 0.9em; background: var(--surface); padding: 0.1em 0.35em; border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
