@@ -6,7 +6,7 @@
 <svelte:head><title>3D lab | Andrew Placencia</title></svelte:head>
 
 <h1>3D lab</h1>
-<p class="lead">Things I have modeled in SolidWorks. Drag a model to look around it.</p>
+<p class="lead">Things I have modeled in 3D. Drag a model to look around it.</p>
 
 <div class="grid">
   {#each models as m}

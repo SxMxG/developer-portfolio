@@ -7,7 +7,12 @@
   let failed = $state(false);
 
   onMount(async () => {
-    await import('@google/model-viewer'); // browser only, loaded lazily
+    // Browser only, loaded lazily. The Draco decoder (for compressed models) is
+    // served from static/draco/ so the site doesn't depend on Google's CDN.
+    // model-viewer reads this global each time a viewer is created, so set it before importing.
+    const w = window as unknown as { ModelViewerElement?: Record<string, unknown> };
+    w.ModelViewerElement = { ...w.ModelViewerElement, dracoDecoderLocation: new URL(asset('/draco/'), location.href).href };
+    await import('@google/model-viewer');
     ready = true;
   });
 </script>
