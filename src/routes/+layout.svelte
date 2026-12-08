@@ -2,14 +2,51 @@
   import '../app.css';
   import '@fontsource-variable/bricolage-grotesque';
   import '@fontsource-variable/source-serif-4';
+  import '@fontsource-variable/caveat';
   import { asset, resolve } from '$app/paths';
+  import { onNavigate } from '$app/navigation';
+  import { tick } from 'svelte';
+  import { pageTransition } from '#lib/transition.svelte';
 
   let { children } = $props();
+
+  // Animate between pages with the View Transitions API. Elements that share a
+  // view-transition-name on both pages (a project's row and its page) morph into
+  // each other. Browsers without the API, and visitors who prefer reduced motion,
+  // get a normal instant page change.
+  onNavigate((navigation) => {
+    if (!document.startViewTransition) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // Tell the CSS which way we're going: opening a project unfolds its page,
+    // leaving one folds it back up into its row (see the end of app.css).
+    const project = '/projects/[slug]';
+    const opening = navigation.to?.route.id === project;
+    const closing = !opening && navigation.from?.route.id === project;
+    const root = document.documentElement;
+    root.dataset.vt = opening ? 'open' : closing ? 'close' : 'plain';
+    pageTransition.slug = (opening ? navigation.to?.params?.slug : closing ? navigation.from?.params?.slug : null) ?? null;
+
+    return new Promise((resolveTransition) => {
+      // tick() lets the clicked row pick up its transition name before the browser
+      // takes its "before" snapshot.
+      tick().then(() => {
+        const transition = document.startViewTransition(async () => {
+          resolveTransition();
+          await navigation.complete;
+        });
+        transition.finished.finally(() => {
+          delete root.dataset.vt;
+          pageTransition.slug = null;
+        });
+      });
+    });
+  });
 </script>
 
 <a class="skip" href="#main">Skip to content</a>
-<header>
-  <a class="brand" href={resolve('/')}>SxMxG</a>
+<header style:view-transition-name="site-header">
+  <a class="brand" href={resolve('/')}>Andrew Placencia</a>
   <nav aria-label="Main">
     <a href={resolve('/#projects')}>Projects</a>
     <a href={resolve('/lab')}>3D lab</a>
@@ -20,7 +57,7 @@
 <main id="main">{@render children()}</main>
 
 <footer>
-  <a href="mailto:sxmxg01@gmail.com">sxmxg01@gmail.com</a>
+  <a href="mailto:aplacenc@usc.edu">aplacenc@usc.edu</a>
   <a href="https://www.linkedin.com/in/andrew-placencia-17452b293">LinkedIn</a>
   <a href="https://github.com/SxMxG">GitHub</a>
 </footer>

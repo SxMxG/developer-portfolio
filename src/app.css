@@ -9,8 +9,13 @@
   --teal-deep: #0c5a70;
   --signal: #22d3ee;
   --line: #c2e1ea;
+  /* Sketchbook sheet for project pages: graph paper in light mode, blueprint in dark. */
+  --sheet: #f8fdfe;
+  --grid: rgba(14, 116, 144, 0.08);
+  --grid-major: rgba(14, 116, 144, 0.14);
   --amber: #8a5d0c;
   --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --hand: 'Caveat Variable', 'Segoe Print', 'Bradley Hand', cursive;
   --body: 'Source Serif 4 Variable', Georgia, serif;
 }
 @media (prefers-color-scheme: dark) {
@@ -22,6 +27,9 @@
     --teal: #22d3ee;
     --teal-deep: #67e8f9;
     --line: #123b46;
+    --sheet: #072833;
+    --grid: rgba(34, 211, 238, 0.06);
+    --grid-major: rgba(34, 211, 238, 0.12);
     --amber: #e0b050;
   }
 }
@@ -38,3 +46,64 @@ a:hover { color: var(--teal-deep); }
 :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
 code { font-size: 0.9em; background: var(--surface); padding: 0.1em 0.35em; border-radius: 3px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---------- Page transitions (see onNavigate in +layout.svelte) ----------
+   A project page is a stack of paper panels (see projects/[slug]/+page.svelte).
+   Opening: the clicked row grows into the top panel, then fold-1, fold-2 and fold-3
+   swing down one after another from the panel above, darker while still folded.
+   Closing: the panels fold back up from the bottom, then the top panel shrinks into its row. */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Top panel <-> row: no stretching; the content sits at the top left while the box resizes. */
+::view-transition-old(*.project-card),
+::view-transition-new(*.project-card) {
+  height: 100%;
+  width: 100%;
+  object-fit: none;
+  object-position: left top;
+}
+html[data-vt='open']::view-transition-old(*.project-card) { animation: vt-fade-out 0.15s both; }
+html[data-vt='open']::view-transition-new(*.project-card) { animation: vt-fade-in 0.25s both; }
+
+/* Folded panels: hinge on their top edge */
+::view-transition-old(*.fold),
+::view-transition-new(*.fold) { transform-origin: top center; }
+
+html[data-vt='open']::view-transition-new(*.fold) {
+  animation: vt-unfold 0.5s cubic-bezier(0.25, 0.9, 0.3, 1.05) both;
+}
+html[data-vt='open']::view-transition-new(fold-1) { animation-delay: 0.22s; }
+html[data-vt='open']::view-transition-new(fold-2) { animation-delay: 0.4s; }
+html[data-vt='open']::view-transition-new(fold-3) { animation-delay: 0.58s; }
+
+html[data-vt='close']::view-transition-old(*.fold) {
+  animation: vt-fold 0.26s cubic-bezier(0.55, 0, 0.8, 0.35) both;
+}
+html[data-vt='close']::view-transition-old(fold-3) { animation-delay: 0s; }
+html[data-vt='close']::view-transition-old(fold-2) { animation-delay: 0.13s; }
+html[data-vt='close']::view-transition-old(fold-1) { animation-delay: 0.26s; }
+/* the top panel waits for the folds, then shrinks back into its row */
+html[data-vt='close']::view-transition-group(*.project-card),
+html[data-vt='close']::view-transition-group(*.project-title) { animation-delay: 0.38s; }
+html[data-vt='close']::view-transition-old(*.project-card) { animation: vt-fade-out 0.3s 0.5s both; }
+html[data-vt='close']::view-transition-new(*.project-card) { animation: vt-fade-in 0.25s 0.5s both; }
+/* keep the home page hidden under the folding sheet until the end */
+html[data-vt='close']::view-transition-new(root) { animation: vt-fade-in 0.3s 0.35s both; }
+html[data-vt='close']::view-transition-old(root) { animation: vt-fade-out 0.3s 0.35s both; }
+
+@keyframes vt-unfold {
+  from { transform: perspective(1100px) rotateX(-92deg); filter: brightness(0.55); opacity: 0; }
+  12% { opacity: 1; }
+  65% { transform: perspective(1100px) rotateX(7deg); filter: brightness(1.04); }
+  to { transform: perspective(1100px) rotateX(0deg); filter: brightness(1); }
+}
+@keyframes vt-fold {
+  from { transform: perspective(1100px) rotateX(0deg); filter: brightness(1); }
+  88% { opacity: 1; }
+  to { transform: perspective(1100px) rotateX(-92deg); filter: brightness(0.55); opacity: 0; }
+}
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }

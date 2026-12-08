@@ -1,5 +1,6 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
+  import { pageTransition } from '#lib/transition.svelte';
   import { projects } from '#lib/projects';
 
   // The fourth item is an optional project slug; the entry then links to that project page.
@@ -45,8 +46,17 @@
   <ul class="rows">
     {#each projects as p}
       <li>
-        <a class="row" href={resolve('/projects/[slug]', { slug: p.slug })}>
-          <span class="name">{p.title}</span>
+        <a
+          class="row"
+          href={resolve('/projects/[slug]', { slug: p.slug })}
+          style:view-transition-name={pageTransition.slug === p.slug ? `project-${p.slug}` : undefined}
+          style:view-transition-class={pageTransition.slug === p.slug ? 'project-card' : undefined}
+        >
+          <span
+            class="name"
+            style:view-transition-name={pageTransition.slug === p.slug ? `project-title-${p.slug}` : undefined}
+            style:view-transition-class={pageTransition.slug === p.slug ? 'project-title' : undefined}
+          >{p.title}</span>
           <span class="blurb">{p.blurb}</span>
           <span class="meta">{p.stack.join(', ')}</span>
           <span class="chip" class:wip={p.status === 'In progress'}>{p.status}</span>

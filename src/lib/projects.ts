@@ -1,3 +1,8 @@
+export type Media =
+  | { type: 'image'; src: string; alt: string; caption?: string }
+  | { type: 'video'; src: string; caption?: string; poster?: string; loop?: boolean }
+  | { type: 'youtube'; id: string; title: string; caption?: string };
+
 export type Project = {
   slug: string;
   title: string;
@@ -7,6 +12,7 @@ export type Project = {
   stack: string[];
   highlights: string[];
   links: { label: string; href: string }[];
+  media?: Media[];
 };
 
 export const projects: Project[] = [
@@ -23,8 +29,11 @@ export const projects: Project[] = [
       'Animated water uses Snell and Fresnel refraction to focus light into caustics on the floor.',
       'Next: fog and weather with ray marching, and a WebGPU port so macOS teammates can run it.'
     ],
-    links: [{ label: 'Group repository', href: 'https://github.com/noahpin/420-final-project' },
-      { label: 'My commits', href: 'https://github.com/noahpin/420-final-project/commits/main?author=SxMxG' }]
+    links: [],
+    media: [ { type: 'image', src: 'media/real_photon.jpg', alt: 'What the picture shows', caption: 'Rendered Photon Mapping result' },
+      {type: 'image', src: 'media/basis.jpg', alt: 'What the picture shows', caption: 'Basis representation' },
+      {type: 'image', src: 'media/photons.jpg', alt: 'What the picture shows', caption: 'Photon distribution' }
+     ]
   },
   {
     slug: 'crazyflie-digital-twin',
@@ -87,9 +96,7 @@ export const projects: Project[] = [
       'JDBC prepared statements; tags, ingredients and steps stored as JSON columns.',
       'Served a Next.js frontend built by teammates.'
     ],
-    links: [{ label: 'Source', href: 'https://github.com/mykechen/csci201' },
-      {label: 'my commits', href: 'https://github.com/mykechen/csci201/commits/main?author=SxMxG' }
-    ]
+    links: [{ label: 'Source', href: 'https://github.com/mykechen/csci201' }]
   },
   {
     slug: 'guessc',
