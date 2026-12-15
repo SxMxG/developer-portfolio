@@ -31,9 +31,9 @@ export const projects: Project[] = [
       'Next: fog and weather with ray marching, and a WebGPU port so macOS teammates can run it.'
     ],
     links: [],
-    media: [ { type: 'image', src: 'media/real_photon.jpg', alt: 'What the picture shows', caption: 'Rendered Photon Mapping result' },
-      {type: 'image', src: 'media/basis.jpg', alt: 'What the picture shows', caption: 'Basis representation' },
-      {type: 'image', src: 'media/photons.jpg', alt: 'What the picture shows', caption: 'Photon distribution' }
+    media: [ { type: 'image', src: 'media/real_photon.jpg', alt: 'Rendered Photon Mapping', caption: 'Rendered Photon Mapping result' },
+      {type: 'image', src: 'media/basis.jpg', alt: 'Raster Picture', caption: 'Basis representation' },
+      {type: 'image', src: 'media/photons.jpg', alt: 'Photon Dots', caption: 'Photon distribution' }
      ]
   },
   {
@@ -144,15 +144,15 @@ export const projects: Project[] = [
     links: []
   },
   {
-    slug: 'Mnist-Demo',
+    slug: 'mnist-demo',
     title: 'Convolutional Neural Network From Scratch in C++',
-    blurb: 'Made a Convoltional Neural Network from Scratch in C++ to train on Mnist for Demo showing how CNN reacts to drawing',
+    blurb: 'A convolutional neural network I wrote from scratch in C++, trained on MNIST. Draw a digit to see what it predicts',
     status: 'In progress',
     role: 'Solo',
     stack: ['C++','Svelte','WebAssembly'],
     highlights:[
       'Compartmentalized each type of layer in their own header file',
-      'First made a neural network to test out idea then when further to Convolutional Neural Network'
+      'First made a neural network to test out idea then went further to Convolutional Neural Network'
     ],
     links:[
       {label:"Github repo",href:'https://github.com/SxMxG/browser_mnist'}
