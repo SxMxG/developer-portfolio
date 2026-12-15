@@ -147,7 +147,7 @@ export const projects: Project[] = [
     slug: 'mnist-demo',
     title: 'Convolutional Neural Network From Scratch in C++',
     blurb: 'A convolutional neural network I wrote from scratch in C++, trained on MNIST. Draw a digit to see what it predicts',
-    status: 'In progress',
+    status: 'Shipped',
     role: 'Solo',
     stack: ['C++','Svelte','WebAssembly'],
     highlights:[
