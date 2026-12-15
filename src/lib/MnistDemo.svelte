@@ -144,6 +144,7 @@
     function end(){
         if(!isDrawing) return;
         isDrawing = false;
+        predict()
     }
     function clear(){
         context.clearRect(0,0,width,height);
@@ -208,7 +209,7 @@
             onpointerdown={start} onpointerup={end} onpointercancel={end} onpointermove={move}
             aria-label="Drawing area: draw a digit from 0 to 9"></canvas>
         <div class="controls">
-            <button class="primary" onclick={predict} disabled={!ready}>Predict</button>
+            <!-- <button class="primary" onclick={predict} disabled={!ready}>Predict</button> -->
             <button onclick={clear}>Clear</button>
         </div>
     </div>
@@ -299,16 +300,13 @@
     .cells { display: grid; grid-template-columns: repeat(8, calc(9px*var(--s))); gap: 2px; }
     .cells span { width: calc(9px*var(--s)); height: calc(9px*var(--s)); border-radius: 2px; background: var(--teal); }
 
-    .bars li { margin-bottom: 0.15rem; }
-    .track { height: calc(0.6rem*var(--s)); }
-
     .status { font: 700 1.35rem var(--hand); color: var(--teal-deep); margin: 0 0 0.75rem; }
 
     /* result bars */
     .win .bar{background: var(--teal);}
     .win .label,
     .win .pct {color: var(--teal-deep);}
-    
+
     .bars { list-style: none; margin: 0; padding: 0; }
     .bars li {
     display: grid;
@@ -317,14 +315,9 @@
     margin-bottom: 0.15rem;
     }
     .label { font: 700 1.2rem var(--hand); color: var(--muted); text-align: center; }
-    .track { background: var(--surface); border-radius: 99px; height: 0.6rem; overflow: hidden; }
+    .track { background: var(--surface); border-radius: 99px; height: calc(0.6rem*var(--s)); overflow: hidden; }
     .bar   { display: block; height: 100%; background: var(--line); border-radius: 99px; }
     .pct   { font: 600 0.85rem var(--display); color: var(--muted); text-align: right; }
-
-    /* the winning digit */
-    .top .bar   { background: var(--teal); }
-    .top .label,
-    .top .pct   { color: var(--teal-deep); }
 
     /* button css */
     .controls { display: flex; gap: 0.75rem; margin-top: 0.9rem; }
