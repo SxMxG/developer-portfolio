@@ -13,6 +13,7 @@ export type Project = {
   highlights: string[];
   links: { label: string; href: string }[];
   media?: Media[];
+  demo?: 'mnist'
 };
 
 export const projects: Project[] = [
@@ -134,13 +135,29 @@ export const projects: Project[] = [
     title: 'Wheelchair joystick interface',
     blurb: 'Emulating a Hall-sensor joystick over I2C so a chair can take wireless input.',
     status: 'In progress',
-    role: 'Solo hardware and firmware project',
+    role: 'Project Lead and Hardware Lead',
     stack: ['C++', 'I2C', 'RP2040 / ESP32'],
     highlights: [
       'Captured the controller’s I2C traffic to work out the sensor’s command protocol.',
       'The ESP32 prototype hit timing limits on repeated-start reads, so I am moving to a Pico 2 W with a hardware read-request interrupt.'
     ],
     links: []
+  },
+  {
+    slug: 'Mnist-Demo',
+    title: 'Convolutional Neural Network From Scratch in C++',
+    blurb: 'Made a Convoltional Neural Network from Scratch in C++ to train on Mnist for Demo showing how CNN reacts to drawing',
+    status: 'In progress',
+    role: 'Solo',
+    stack: ['C++','Svelte','WebAssembly'],
+    highlights:[
+      'Compartmentalized each type of layer in their own header file',
+      'First made a neural network to test out idea then when further to Convolutional Neural Network'
+    ],
+    links:[
+      {label:"Github repo",href:'https://github.com/SxMxG/browser_mnist'}
+    ],
+    demo:'mnist'
   }
 ];
 

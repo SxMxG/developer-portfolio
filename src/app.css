@@ -78,13 +78,14 @@ html[data-vt='open']::view-transition-new(*.fold) {
 html[data-vt='open']::view-transition-new(fold-1) { animation-delay: 0.22s; }
 html[data-vt='open']::view-transition-new(fold-2) { animation-delay: 0.4s; }
 html[data-vt='open']::view-transition-new(fold-3) { animation-delay: 0.58s; }
-
+html[data-vt='open']::view-transition-new(fold-4) { animation-delay: 0.78s; }
 html[data-vt='close']::view-transition-old(*.fold) {
   animation: vt-fold 0.26s cubic-bezier(0.55, 0, 0.8, 0.35) both;
 }
-html[data-vt='close']::view-transition-old(fold-3) { animation-delay: 0s; }
-html[data-vt='close']::view-transition-old(fold-2) { animation-delay: 0.13s; }
-html[data-vt='close']::view-transition-old(fold-1) { animation-delay: 0.26s; }
+html[data-vt='close']::view-transition-old(fold-4) { animation-delay: 0s; }
+html[data-vt='close']::view-transition-old(fold-3) { animation-delay: 0.13s; }
+html[data-vt='close']::view-transition-old(fold-2) { animation-delay: 0.26s; }
+html[data-vt='close']::view-transition-new(fold-1) { animation-delay: 0.30s; }
 /* the top panel waits for the folds, then shrinks back into its row */
 html[data-vt='close']::view-transition-group(*.project-card),
 html[data-vt='close']::view-transition-group(*.project-title) { animation-delay: 0.38s; }

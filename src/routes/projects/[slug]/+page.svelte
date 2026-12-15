@@ -1,8 +1,18 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
   import ProjectMedia from '#lib/ProjectMedia.svelte';
+  import MnistDemo from "#lib/MnistDemo.svelte"
   let { data } = $props();
   const p = $derived(data.project);
+  // Give each optional panel the next fold number, so names never repeat.
+  const folds = $derived.by(() => {
+    let n = 2;
+    return {
+      demo:  p.demo === 'mnist' ? `fold-${n++}` : '',
+      media: p.media?.length    ? `fold-${n++}` : '',
+      built: `fold-${n++}`,
+    };
+  });
 </script>
 
 <svelte:head><title>{p.title} | Andrew Placencia</title></svelte:head>
@@ -40,16 +50,19 @@
       <dt class="write" style="--i: 3">Stack</dt><dd class="write" style="--i: 3">{p.stack.join(', ')}</dd>
     </dl>
   </section>
-
+  {#if p.demo === 'mnist'}
+    <section class="panel" style:view-transition-name={folds.demo} style:view-transition-class="fold">
+      <MnistDemo />
+    </section>
+  {/if}
   {#if p.media?.length}
-    <section class="panel" style:view-transition-name="fold-2" style:view-transition-class="fold">
+    <section class="panel" style:view-transition-name={folds.media} style:view-transition-class="fold">
       <div class="write-fade" style="--i: 4"><ProjectMedia items={p.media} /></div>
     </section>
   {/if}
-
   <section
     class="panel"
-    style:view-transition-name={p.media?.length ? 'fold-3' : 'fold-2'}
+    style:view-transition-name={folds.built}
     style:view-transition-class="fold"
   >
     <h2 class="write" style="--i: 5">What I built</h2>
@@ -65,6 +78,7 @@
       </p>
     {/if}
   </section>
+
 </article>
 
 <style>
