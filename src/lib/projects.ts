@@ -132,8 +132,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'wheelchair-interface',
-    title: 'Wheelchair joystick interface',
-    blurb: 'Emulating a Hall-sensor joystick over I2C so a chair can take wireless input.',
+    title: 'EEG Controlled BCI Wheelchair',
+    blurb: 'Emulating a Hall-sensor joystick over I2C so a chair can take wireless input to use EEG to control the Wheelchair',
     status: 'In progress',
     role: 'Project Lead and Hardware Lead',
     stack: ['C++', 'I2C', 'RP2040 / ESP32'],
